@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoPodGot.AgentWindow"
+        x:CompileBindings="False"
+        Title="AgentWindow">
+  <Grid ColumnDefinitions="*,*,*"
+        RowDefinitions="*,*,*"
+        ShowGridLines="True">
+      <TextBox
+      Grid.Row="0"
+      Grid.Column="0"
+      Width="200" VerticalAlignment="Center"
+      Name="SearchBox"
+      KeyUp="SearchBox_KeyUp"></TextBox>
+      <ComboBox Grid.Row="0"
+                Grid.Column="1"
+                Width="100"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Name="SortBox"
+                SelectionChanged="SortBox_SelectionChanged">
+      <ComboBoxItem>По возрастанию</ComboBoxItem>
+          <ComboBoxItem>По убыванию</ComboBoxItem>
+      </ComboBox>
+
+      <ComboBox
+      Grid.Row="0" 
+      Grid.Column="2"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Width="100"
+      Name="FilterBox"></ComboBox>
+	  <ListBox Grid.Column="1" Grid.Row="1"
+               Name="agentList">
+          <ListBox.ItemTemplate>
+		  <DataTemplate>
+              <Grid ColumnDefinitions="*,*">
+                  <Image Grid.Column="0" MaxWidth="50" Source="{Binding ImagePath}"></Image>
+              <StackPanel Grid.Column="1">
+				  <TextBlock Text="{Binding Login}"></TextBlock>
+                  <TextBlock Text="{Binding Agenttype.Title}"></TextBlock>
+              </StackPanel>
+			  </Grid>
+          </DataTemplate>
+              </ListBox.ItemTemplate>
+      </ListBox>
+  </Grid>
+</Window>
